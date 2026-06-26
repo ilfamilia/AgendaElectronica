@@ -15,6 +15,17 @@ namespace AgendaElectronica
         public frmAgenda()
         {
             InitializeComponent();
+
+            cmbGenero.Items.Add("Masculino");
+            cmbGenero.Items.Add("Femenino");
+
+            cmbEstadoCivil.Items.Add("Soltero");
+            cmbEstadoCivil.Items.Add("Casado");
+            cmbEstadoCivil.Items.Add("Divorciado");
+            cmbEstadoCivil.Items.Add("Viudo");
+
+            cmbGenero.SelectedIndex = 0;
+            cmbEstadoCivil.SelectedIndex = 0;
         }
     }
 }
