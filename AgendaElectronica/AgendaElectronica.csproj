@@ -47,6 +47,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Data\Conexion.cs" />
+    <Compile Include="Data\ContactoDAL.cs" />
     <Compile Include="Forms\frmAgenda.cs">
       <SubType>Form</SubType>
     </Compile>
