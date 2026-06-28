@@ -187,5 +187,36 @@ namespace AgendaElectronica
             MessageBox.Show("Contacto modificado correctamente.", "Información",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
+        private void btnEliminar_Click(object sender, EventArgs e)
+        {
+            if (idContactoSeleccionado == 0)
+            {
+                MessageBox.Show("Debe seleccionar un contacto para eliminar.", "Validación",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            DialogResult resultado = MessageBox.Show(
+                "¿Está seguro de que desea eliminar este contacto?",
+                "Confirmar eliminación",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (resultado == DialogResult.No)
+            {
+                return;
+            }
+
+            contactoDAL.Eliminar(idContactoSeleccionado);
+
+            CargarContactos();
+            LimpiarFormulario();
+
+            MessageBox.Show("Contacto eliminado correctamente.", "Información",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

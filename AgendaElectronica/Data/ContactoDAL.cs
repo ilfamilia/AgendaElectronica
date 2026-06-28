@@ -138,5 +138,21 @@ namespace AgendaElectronica.Data
                 comando.ExecuteNonQuery();
             }
         }
+
+        public void Eliminar(int idContacto)
+        {
+            using (SqlConnection conexionSql = conexion.ObtenerConexion())
+            {
+                string consulta = @"DELETE FROM Contactos
+                            WHERE IdContacto = @IdContacto";
+
+                SqlCommand comando = new SqlCommand(consulta, conexionSql);
+
+                comando.Parameters.AddWithValue("@IdContacto", idContacto);
+
+                conexionSql.Open();
+                comando.ExecuteNonQuery();
+            }
+        }
     }
 }
