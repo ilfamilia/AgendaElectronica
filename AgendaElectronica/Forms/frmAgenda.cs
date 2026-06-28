@@ -124,9 +124,32 @@ namespace AgendaElectronica
             dgvContactos.DataSource = null;
             dgvContactos.DataSource = contactos;
 
+            ConfigurarTabla();
+        }
+
+        private void ConfigurarTabla()
+        {
+            dgvContactos.AutoGenerateColumns = true;
+            dgvContactos.ReadOnly = true;
+            dgvContactos.AllowUserToAddRows = false;
+            dgvContactos.AllowUserToDeleteRows = false;
+            dgvContactos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvContactos.MultiSelect = false;
+            dgvContactos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvContactos.RowHeadersVisible = false;
+
             dgvContactos.Columns["IdContacto"].HeaderText = "ID";
-            dgvContactos.Columns["FechaNacimiento"].HeaderText = "Fecha de nacimiento";
+            dgvContactos.Columns["Nombre"].HeaderText = "Nombre";
+            dgvContactos.Columns["Apellido"].HeaderText = "Apellido";
+            dgvContactos.Columns["FechaNacimiento"].HeaderText = "Fecha nacimiento";
+            dgvContactos.Columns["Direccion"].HeaderText = "Dirección";
+            dgvContactos.Columns["Genero"].HeaderText = "Género";
             dgvContactos.Columns["EstadoCivil"].HeaderText = "Estado civil";
+            dgvContactos.Columns["Movil"].HeaderText = "Móvil";
+            dgvContactos.Columns["Telefono"].HeaderText = "Teléfono";
+            dgvContactos.Columns["Correo"].HeaderText = "Correo";
+
+            dgvContactos.Columns["FechaNacimiento"].DefaultCellStyle.Format = "dd/MM/yyyy";
         }
 
         private void dgvContactos_CellClick(object sender, DataGridViewCellEventArgs e)
