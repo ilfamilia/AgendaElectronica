@@ -161,5 +161,31 @@ namespace AgendaElectronica
             MessageBox.Show("Contacto guardado correctamente.", "Información",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
+        private void btnModificar_Click(object sender, EventArgs e)
+        {
+            if (idContactoSeleccionado == 0)
+            {
+                MessageBox.Show("Debe seleccionar un contacto para modificar.", "Validación",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                return;
+            }
+
+            if (!DatosValidos())
+            {
+                return;
+            }
+
+            Contacto contacto = ObtenerContactoDesdeFormulario();
+
+            contactoDAL.Modificar(contacto);
+
+            CargarContactos();
+            LimpiarFormulario();
+
+            MessageBox.Show("Contacto modificado correctamente.", "Información",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }

@@ -103,5 +103,40 @@ namespace AgendaElectronica.Data
                 comando.ExecuteNonQuery();
             }
         }
+
+        public void Modificar(Contacto contacto)
+        {
+            using (SqlConnection conexionSql = conexion.ObtenerConexion())
+            {
+                string consulta = @"UPDATE Contactos
+                            SET
+                                Nombre = @Nombre,
+                                Apellido = @Apellido,
+                                FechaNacimiento = @FechaNacimiento,
+                                Direccion = @Direccion,
+                                Genero = @Genero,
+                                EstadoCivil = @EstadoCivil,
+                                Movil = @Movil,
+                                Telefono = @Telefono,
+                                Correo = @Correo
+                            WHERE IdContacto = @IdContacto";
+
+                SqlCommand comando = new SqlCommand(consulta, conexionSql);
+
+                comando.Parameters.AddWithValue("@IdContacto", contacto.IdContacto);
+                comando.Parameters.AddWithValue("@Nombre", contacto.Nombre);
+                comando.Parameters.AddWithValue("@Apellido", contacto.Apellido);
+                comando.Parameters.AddWithValue("@FechaNacimiento", contacto.FechaNacimiento);
+                comando.Parameters.AddWithValue("@Direccion", contacto.Direccion);
+                comando.Parameters.AddWithValue("@Genero", contacto.Genero);
+                comando.Parameters.AddWithValue("@EstadoCivil", contacto.EstadoCivil);
+                comando.Parameters.AddWithValue("@Movil", contacto.Movil);
+                comando.Parameters.AddWithValue("@Telefono", contacto.Telefono);
+                comando.Parameters.AddWithValue("@Correo", contacto.Correo);
+
+                conexionSql.Open();
+                comando.ExecuteNonQuery();
+            }
+        }
     }
 }
