@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 using AgendaElectronica.Data;
+using AgendaElectronica.Models;
 
 namespace AgendaElectronica
 {
@@ -64,6 +65,24 @@ namespace AgendaElectronica
             txtNombre.Focus();
         }
 
+        private Contacto ObtenerContactoDesdeFormulario()
+        {
+            Contacto contacto = new Contacto();
+
+            contacto.IdContacto = idContactoSeleccionado;
+            contacto.Nombre = txtNombre.Text.Trim();
+            contacto.Apellido = txtApellido.Text.Trim();
+            contacto.FechaNacimiento = dtpFechaNacimiento.Value.Date;
+            contacto.Direccion = txtDireccion.Text.Trim();
+            contacto.Genero = cmbGenero.Text;
+            contacto.EstadoCivil = cmbEstadoCivil.Text;
+            contacto.Movil = txtMovil.Text.Trim();
+            contacto.Telefono = txtTelefono.Text.Trim();
+            contacto.Correo = txtCorreo.Text.Trim();
+
+            return contacto;
+        }
+
         private void dgvContactos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
@@ -89,6 +108,19 @@ namespace AgendaElectronica
         private void btnNuevo_Click(object sender, EventArgs e)
         {
             LimpiarFormulario();
+        }
+
+        private void btnGuardar_Click(object sender, EventArgs e)
+        {
+            Contacto contacto = ObtenerContactoDesdeFormulario();
+
+            contactoDAL.Insertar(contacto);
+
+            CargarContactos();
+            LimpiarFormulario();
+
+            MessageBox.Show("Contacto guardado correctamente.", "Información",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }

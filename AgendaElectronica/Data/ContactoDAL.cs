@@ -57,5 +57,51 @@ namespace AgendaElectronica.Data
 
             return contactos;
         }
+
+        public void Insertar(Contacto contacto)
+        {
+            using (SqlConnection conexionSql = conexion.ObtenerConexion())
+            {
+                string consulta = @"INSERT INTO Contactos
+                            (
+                                Nombre,
+                                Apellido,
+                                FechaNacimiento,
+                                Direccion,
+                                Genero,
+                                EstadoCivil,
+                                Movil,
+                                Telefono,
+                                Correo
+                            )
+                            VALUES
+                            (
+                                @Nombre,
+                                @Apellido,
+                                @FechaNacimiento,
+                                @Direccion,
+                                @Genero,
+                                @EstadoCivil,
+                                @Movil,
+                                @Telefono,
+                                @Correo
+                            )";
+
+                SqlCommand comando = new SqlCommand(consulta, conexionSql);
+
+                comando.Parameters.AddWithValue("@Nombre", contacto.Nombre);
+                comando.Parameters.AddWithValue("@Apellido", contacto.Apellido);
+                comando.Parameters.AddWithValue("@FechaNacimiento", contacto.FechaNacimiento);
+                comando.Parameters.AddWithValue("@Direccion", contacto.Direccion);
+                comando.Parameters.AddWithValue("@Genero", contacto.Genero);
+                comando.Parameters.AddWithValue("@EstadoCivil", contacto.EstadoCivil);
+                comando.Parameters.AddWithValue("@Movil", contacto.Movil);
+                comando.Parameters.AddWithValue("@Telefono", contacto.Telefono);
+                comando.Parameters.AddWithValue("@Correo", contacto.Correo);
+
+                conexionSql.Open();
+                comando.ExecuteNonQuery();
+            }
+        }
     }
 }
