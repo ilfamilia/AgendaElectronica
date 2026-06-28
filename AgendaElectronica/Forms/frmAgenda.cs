@@ -45,6 +45,25 @@ namespace AgendaElectronica
             dgvContactos.Columns["EstadoCivil"].HeaderText = "Estado civil";
         }
 
+        private void LimpiarFormulario()
+        {
+            idContactoSeleccionado = 0;
+
+            txtNombre.Clear();
+            txtApellido.Clear();
+            dtpFechaNacimiento.Value = DateTime.Today;
+            txtDireccion.Clear();
+            cmbGenero.SelectedIndex = 0;
+            cmbEstadoCivil.SelectedIndex = 0;
+            txtMovil.Clear();
+            txtTelefono.Clear();
+            txtCorreo.Clear();
+
+            dgvContactos.ClearSelection();
+
+            txtNombre.Focus();
+        }
+
         private void dgvContactos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
@@ -65,6 +84,11 @@ namespace AgendaElectronica
             txtMovil.Text = fila.Cells["Movil"].Value.ToString();
             txtTelefono.Text = fila.Cells["Telefono"].Value.ToString();
             txtCorreo.Text = fila.Cells["Correo"].Value.ToString();
+        }
+
+        private void btnNuevo_Click(object sender, EventArgs e)
+        {
+            LimpiarFormulario();
         }
     }
 }
