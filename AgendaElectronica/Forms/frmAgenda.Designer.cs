@@ -59,7 +59,6 @@
             this.lblCorreo = new System.Windows.Forms.Label();
             this.txtCorreo = new System.Windows.Forms.TextBox();
             this.gbListadoContactos = new System.Windows.Forms.GroupBox();
-            this.dgvContactos = new System.Windows.Forms.DataGridView();
             this.flpBotones = new System.Windows.Forms.FlowLayoutPanel();
             this.btnEliminar = new System.Windows.Forms.Button();
             this.btnModificar = new System.Windows.Forms.Button();
@@ -74,7 +73,6 @@
             this.gbDatosContacto.SuspendLayout();
             this.tlpDatosContacto.SuspendLayout();
             this.gbListadoContactos.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvContactos)).BeginInit();
             this.flpBotones.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -436,7 +434,6 @@
             // gbListadoContactos
             // 
             this.gbListadoContactos.Controls.Add(this.flpContactos);
-            this.gbListadoContactos.Controls.Add(this.dgvContactos);
             this.gbListadoContactos.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gbListadoContactos.Location = new System.Drawing.Point(343, 3);
             this.gbListadoContactos.Name = "gbListadoContactos";
@@ -444,25 +441,6 @@
             this.gbListadoContactos.TabIndex = 1;
             this.gbListadoContactos.TabStop = false;
             this.gbListadoContactos.Text = "Listado de contactos";
-            // 
-            // dgvContactos
-            // 
-            this.dgvContactos.AllowUserToAddRows = false;
-            this.dgvContactos.AllowUserToDeleteRows = false;
-            this.dgvContactos.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dgvContactos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvContactos.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvContactos.Location = new System.Drawing.Point(3, 40);
-            this.dgvContactos.MultiSelect = false;
-            this.dgvContactos.Name = "dgvContactos";
-            this.dgvContactos.ReadOnly = true;
-            this.dgvContactos.RowHeadersWidth = 123;
-            this.dgvContactos.RowTemplate.Height = 46;
-            this.dgvContactos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvContactos.Size = new System.Drawing.Size(706, 402);
-            this.dgvContactos.TabIndex = 0;
-            this.dgvContactos.Visible = false;
-            this.dgvContactos.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvContactos_CellClick);
             // 
             // flpBotones
             // 
@@ -551,7 +529,6 @@
             this.tlpDatosContacto.ResumeLayout(false);
             this.tlpDatosContacto.PerformLayout();
             this.gbListadoContactos.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvContactos)).EndInit();
             this.flpBotones.ResumeLayout(false);
             this.ResumeLayout(false);
 
@@ -590,7 +567,6 @@
         private System.Windows.Forms.Label lblCorreo;
         private System.Windows.Forms.TextBox txtCorreo;
         private System.Windows.Forms.GroupBox gbListadoContactos;
-        private System.Windows.Forms.DataGridView dgvContactos;
         private System.Windows.Forms.FlowLayoutPanel flpBotones;
         private System.Windows.Forms.Button btnEliminar;
         private System.Windows.Forms.Button btnModificar;
