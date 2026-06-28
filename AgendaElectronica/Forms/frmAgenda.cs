@@ -39,7 +39,15 @@ namespace AgendaElectronica
 
         private void CargarContactos()
         {
-            MostrarContactosEnTabla(contactoDAL.Listar());
+            try
+            {
+                MostrarContactosEnTabla(contactoDAL.Listar());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar los contactos: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void LimpiarFormulario()
@@ -156,15 +164,23 @@ namespace AgendaElectronica
                 return;
             }
 
-            Contacto contacto = ObtenerContactoDesdeFormulario();
+            try
+            {
+                Contacto contacto = ObtenerContactoDesdeFormulario();
 
-            contactoDAL.Insertar(contacto);
+                contactoDAL.Insertar(contacto);
 
-            CargarContactos();
-            LimpiarFormulario();
+                CargarContactos();
+                LimpiarFormulario();
 
-            MessageBox.Show("Contacto guardado correctamente.", "Información",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Contacto guardado correctamente.", "Información",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al guardar el contacto: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnModificar_Click(object sender, EventArgs e)
@@ -182,15 +198,23 @@ namespace AgendaElectronica
                 return;
             }
 
-            Contacto contacto = ObtenerContactoDesdeFormulario();
+            try
+            {
+                Contacto contacto = ObtenerContactoDesdeFormulario();
 
-            contactoDAL.Modificar(contacto);
+                contactoDAL.Modificar(contacto);
 
-            CargarContactos();
-            LimpiarFormulario();
+                CargarContactos();
+                LimpiarFormulario();
 
-            MessageBox.Show("Contacto modificado correctamente.", "Información",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Contacto modificado correctamente.", "Información",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al modificar el contacto: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnEliminar_Click(object sender, EventArgs e)
@@ -215,26 +239,42 @@ namespace AgendaElectronica
                 return;
             }
 
-            contactoDAL.Eliminar(idContactoSeleccionado);
+            try
+            {
+                contactoDAL.Eliminar(idContactoSeleccionado);
 
-            CargarContactos();
-            LimpiarFormulario();
+                CargarContactos();
+                LimpiarFormulario();
 
-            MessageBox.Show("Contacto eliminado correctamente.", "Información",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Contacto eliminado correctamente.", "Información",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al eliminar el contacto: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnBuscar_Click(object sender, EventArgs e)
         {
-            string textoBusqueda = txtBuscar.Text.Trim();
-
-            if (string.IsNullOrWhiteSpace(textoBusqueda))
+            try
             {
-                CargarContactos();
-                return;
-            }
+                string textoBusqueda = txtBuscar.Text.Trim();
 
-            MostrarContactosEnTabla(contactoDAL.Buscar(textoBusqueda));
+                if (string.IsNullOrWhiteSpace(textoBusqueda))
+                {
+                    CargarContactos();
+                    return;
+                }
+
+                MostrarContactosEnTabla(contactoDAL.Buscar(textoBusqueda));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al buscar contactos: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void btnLimpiar_Click(object sender, EventArgs e)
