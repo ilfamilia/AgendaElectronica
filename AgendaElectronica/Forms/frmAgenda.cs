@@ -19,6 +19,8 @@ namespace AgendaElectronica
 
         private ContactoDAL contactoDAL = new ContactoDAL();
         private int idContactoSeleccionado = 0;
+        private Panel tarjetaSeleccionada = null;
+     
         public frmAgenda()
         {
             InitializeComponent();
@@ -34,7 +36,8 @@ namespace AgendaElectronica
             cmbGenero.SelectedIndex = 0;
             cmbEstadoCivil.SelectedIndex = 0;
 
-            CargarContactos();
+            //CargarContactos();
+            CargarTarjetasContactos();
         }
 
         private void CargarContactos()
@@ -67,6 +70,12 @@ namespace AgendaElectronica
             dgvContactos.ClearSelection();
 
             txtNombre.Focus();
+
+            if (tarjetaSeleccionada != null)
+            {
+                tarjetaSeleccionada.BackColor = Color.WhiteSmoke;
+                tarjetaSeleccionada = null;
+            }
         }
 
         private Contacto ObtenerContactoDesdeFormulario()
@@ -152,6 +161,121 @@ namespace AgendaElectronica
             dgvContactos.Columns["FechaNacimiento"].DefaultCellStyle.Format = "dd/MM/yyyy";
         }
 
+        private void CrearTarjetaDePrueba()
+        {
+            flpContactos.Controls.Clear();
+
+            Contacto contacto = new Contacto();
+
+            contacto.IdContacto = 1;
+            contacto.Nombre = "Juan";
+            contacto.Apellido = "Pérez";
+            contacto.Movil = "809-555-0101";
+            contacto.Correo = "juan.perez@correo.com";
+
+            Panel tarjeta = CrearTarjetaContacto(contacto);
+
+            flpContactos.Controls.Add(tarjeta);
+        }
+
+        private Panel CrearTarjetaContacto(Contacto contacto)
+        {
+            Panel tarjeta = new Panel();
+
+            tarjeta.Width = flpContactos.ClientSize.Width - 25;
+            tarjeta.Height = 95;
+            tarjeta.BackColor = Color.WhiteSmoke;
+            tarjeta.Margin = new Padding(5);
+            tarjeta.BorderStyle = BorderStyle.FixedSingle;
+            tarjeta.Cursor = Cursors.Hand;
+            tarjeta.Tag = contacto;
+
+            Label lblNombreCompleto = new Label();
+            lblNombreCompleto.Text = contacto.Nombre + " " + contacto.Apellido;
+            lblNombreCompleto.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+            lblNombreCompleto.Location = new Point(12, 10);
+            lblNombreCompleto.AutoSize = true;
+            lblNombreCompleto.Tag = contacto;
+            lblNombreCompleto.Cursor = Cursors.Hand;
+
+            Label lblMovil = new Label();
+            lblMovil.Text = "Móvil: " + contacto.Movil;
+            lblMovil.Font = new Font("Segoe UI", 9);
+            lblMovil.Location = new Point(12, 38);
+            lblMovil.AutoSize = true;
+            lblMovil.Tag = contacto;
+            lblMovil.Cursor = Cursors.Hand;
+
+            Label lblCorreo = new Label();
+            lblCorreo.Text = "Correo: " + contacto.Correo;
+            lblCorreo.Font = new Font("Segoe UI", 9);
+            lblCorreo.Location = new Point(12, 62);
+            lblCorreo.AutoSize = true;
+            lblCorreo.Tag = contacto;
+            lblCorreo.Cursor = Cursors.Hand;
+
+            tarjeta.Click += TarjetaContacto_Click;
+            lblNombreCompleto.Click += TarjetaContacto_Click;
+            lblMovil.Click += TarjetaContacto_Click;
+            lblCorreo.Click += TarjetaContacto_Click;
+
+            tarjeta.Controls.Add(lblNombreCompleto);
+            tarjeta.Controls.Add(lblMovil);
+            tarjeta.Controls.Add(lblCorreo);
+
+            return tarjeta;
+        }
+
+        private void CargarTarjetasContactos()
+        {
+            try
+            {
+                MostrarTarjetasContactos(contactoDAL.Listar());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar las tarjetas de contactos: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void SeleccionarContacto(Contacto contacto)
+        {
+            idContactoSeleccionado = contacto.IdContacto;
+
+            txtNombre.Text = contacto.Nombre;
+            txtApellido.Text = contacto.Apellido;
+            dtpFechaNacimiento.Value = contacto.FechaNacimiento;
+            txtDireccion.Text = contacto.Direccion;
+            cmbGenero.Text = contacto.Genero;
+            cmbEstadoCivil.Text = contacto.EstadoCivil;
+            txtMovil.Text = contacto.Movil;
+            txtTelefono.Text = contacto.Telefono;
+            txtCorreo.Text = contacto.Correo;
+        }
+
+        private void ResaltarTarjeta(Panel tarjeta)
+        {
+            if (tarjetaSeleccionada != null)
+            {
+                tarjetaSeleccionada.BackColor = Color.WhiteSmoke;
+            }
+
+            tarjetaSeleccionada = tarjeta;
+            tarjetaSeleccionada.BackColor = Color.LightBlue;
+        }
+
+        private void MostrarTarjetasContactos(List<Contacto> contactos)
+        {
+            flpContactos.Controls.Clear();
+
+            foreach (Contacto contacto in contactos)
+            {
+                Panel tarjeta = CrearTarjetaContacto(contacto);
+                flpContactos.Controls.Add(tarjeta);
+            }
+        }
+
         private void dgvContactos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
@@ -193,7 +317,7 @@ namespace AgendaElectronica
 
                 contactoDAL.Insertar(contacto);
 
-                CargarContactos();
+                CargarTarjetasContactos();
                 LimpiarFormulario();
 
                 MessageBox.Show("Contacto guardado correctamente.", "Información",
@@ -227,7 +351,7 @@ namespace AgendaElectronica
 
                 contactoDAL.Modificar(contacto);
 
-                CargarContactos();
+                CargarTarjetasContactos();
                 LimpiarFormulario();
 
                 MessageBox.Show("Contacto modificado correctamente.", "Información",
@@ -266,7 +390,7 @@ namespace AgendaElectronica
             {
                 contactoDAL.Eliminar(idContactoSeleccionado);
 
-                CargarContactos();
+                CargarTarjetasContactos();
                 LimpiarFormulario();
 
                 MessageBox.Show("Contacto eliminado correctamente.", "Información",
@@ -287,11 +411,12 @@ namespace AgendaElectronica
 
                 if (string.IsNullOrWhiteSpace(textoBusqueda))
                 {
-                    CargarContactos();
+                    CargarTarjetasContactos();
                     return;
                 }
 
-                MostrarContactosEnTabla(contactoDAL.Buscar(textoBusqueda));
+                MostrarTarjetasContactos(contactoDAL.Buscar(textoBusqueda));
+                LimpiarFormulario();
             }
             catch (Exception ex)
             {
@@ -303,8 +428,39 @@ namespace AgendaElectronica
         private void btnLimpiar_Click(object sender, EventArgs e)
         {
             txtBuscar.Clear();
-            CargarContactos();
+            CargarTarjetasContactos();
             LimpiarFormulario();
+        }
+
+        private void TarjetaContacto_Click(object sender, EventArgs e)
+        {
+            Control control = sender as Control;
+
+            if (control == null || control.Tag == null)
+            {
+                return;
+            }
+
+            Contacto contacto = control.Tag as Contacto;
+
+            if (contacto == null)
+            {
+                return;
+            }
+
+            Panel tarjeta = control as Panel;
+
+            if (tarjeta == null)
+            {
+                tarjeta = control.Parent as Panel;
+            }
+
+            if (tarjeta != null)
+            {
+                ResaltarTarjeta(tarjeta);
+            }
+
+            SeleccionarContacto(contacto);
         }
     }
 }
