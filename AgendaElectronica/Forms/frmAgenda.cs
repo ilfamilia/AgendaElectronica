@@ -8,10 +8,14 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+using AgendaElectronica.Data;
+
 namespace AgendaElectronica
 {
     public partial class frmAgenda : Form
     {
+
+        private ContactoDAL contactoDAL = new ContactoDAL();
         public frmAgenda()
         {
             InitializeComponent();
@@ -26,6 +30,18 @@ namespace AgendaElectronica
 
             cmbGenero.SelectedIndex = 0;
             cmbEstadoCivil.SelectedIndex = 0;
+
+            CargarContactos();
+        }
+
+        private void CargarContactos()
+        {
+            dgvContactos.DataSource = null;
+            dgvContactos.DataSource = contactoDAL.Listar();
+
+            dgvContactos.Columns["IdContacto"].HeaderText = "ID";
+            dgvContactos.Columns["FechaNacimiento"].HeaderText = "Fecha de nacimiento";
+            dgvContactos.Columns["EstadoCivil"].HeaderText = "Estado civil";
         }
     }
 }
