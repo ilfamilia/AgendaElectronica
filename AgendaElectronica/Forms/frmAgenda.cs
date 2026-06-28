@@ -39,12 +39,7 @@ namespace AgendaElectronica
 
         private void CargarContactos()
         {
-            dgvContactos.DataSource = null;
-            dgvContactos.DataSource = contactoDAL.Listar();
-
-            dgvContactos.Columns["IdContacto"].HeaderText = "ID";
-            dgvContactos.Columns["FechaNacimiento"].HeaderText = "Fecha de nacimiento";
-            dgvContactos.Columns["EstadoCivil"].HeaderText = "Estado civil";
+            MostrarContactosEnTabla(contactoDAL.Listar());
         }
 
         private void LimpiarFormulario()
@@ -114,6 +109,16 @@ namespace AgendaElectronica
             }
 
             return true;
+        }
+
+        private void MostrarContactosEnTabla(List<Contacto> contactos)
+        {
+            dgvContactos.DataSource = null;
+            dgvContactos.DataSource = contactos;
+
+            dgvContactos.Columns["IdContacto"].HeaderText = "ID";
+            dgvContactos.Columns["FechaNacimiento"].HeaderText = "Fecha de nacimiento";
+            dgvContactos.Columns["EstadoCivil"].HeaderText = "Estado civil";
         }
 
         private void dgvContactos_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -217,6 +222,26 @@ namespace AgendaElectronica
 
             MessageBox.Show("Contacto eliminado correctamente.", "Información",
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void btnBuscar_Click(object sender, EventArgs e)
+        {
+            string textoBusqueda = txtBuscar.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(textoBusqueda))
+            {
+                CargarContactos();
+                return;
+            }
+
+            MostrarContactosEnTabla(contactoDAL.Buscar(textoBusqueda));
+        }
+
+        private void btnLimpiar_Click(object sender, EventArgs e)
+        {
+            txtBuscar.Clear();
+            CargarContactos();
+            LimpiarFormulario();
         }
     }
 }
