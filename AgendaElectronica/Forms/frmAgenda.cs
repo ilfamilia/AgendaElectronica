@@ -134,10 +134,10 @@ namespace AgendaElectronica
         {
             Panel tarjeta = new Panel();
 
-            tarjeta.Width = flpContactos.ClientSize.Width - 25;
-            tarjeta.Height = 95;
-            tarjeta.BackColor = Color.WhiteSmoke;
-            tarjeta.Margin = new Padding(5);
+            tarjeta.Width = flpContactos.ClientSize.Width - 30;
+            tarjeta.Height = 100;
+            tarjeta.BackColor = Color.White;
+            tarjeta.Margin = new Padding(5, 5, 10, 8);
             tarjeta.BorderStyle = BorderStyle.FixedSingle;
             tarjeta.Cursor = Cursors.Hand;
             tarjeta.Tag = contacto;
@@ -151,7 +151,8 @@ namespace AgendaElectronica
             lblNombreCompleto.Cursor = Cursors.Hand;
 
             Label lblMovil = new Label();
-            lblMovil.Text = "Móvil: " + contacto.Movil;
+            lblMovil.Text = "Móvil: " +
+    (string.IsNullOrWhiteSpace(contacto.Movil) ? "No registrado" : contacto.Movil);
             lblMovil.Font = new Font("Segoe UI", 9);
             lblMovil.Location = new Point(12, 38);
             lblMovil.AutoSize = true;
@@ -159,7 +160,8 @@ namespace AgendaElectronica
             lblMovil.Cursor = Cursors.Hand;
 
             Label lblCorreo = new Label();
-            lblCorreo.Text = "Correo: " + contacto.Correo;
+            lblCorreo.Text = "Correo: " +
+    (string.IsNullOrWhiteSpace(contacto.Correo) ? "No registrado" : contacto.Correo);
             lblCorreo.Font = new Font("Segoe UI", 9);
             lblCorreo.Location = new Point(12, 62);
             lblCorreo.AutoSize = true;
@@ -210,11 +212,11 @@ namespace AgendaElectronica
         {
             if (tarjetaSeleccionada != null)
             {
-                tarjetaSeleccionada.BackColor = Color.WhiteSmoke;
+                tarjetaSeleccionada.BackColor = Color.White;
             }
 
             tarjetaSeleccionada = tarjeta;
-            tarjetaSeleccionada.BackColor = Color.LightBlue;
+            tarjetaSeleccionada.BackColor = Color.FromArgb(220, 235, 250);
         }
 
         private void MostrarTarjetasContactos(List<Contacto> contactos)
