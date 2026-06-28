@@ -457,6 +457,7 @@
             this.dgvContactos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvContactos.Size = new System.Drawing.Size(706, 402);
             this.dgvContactos.TabIndex = 0;
+            this.dgvContactos.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvContactos_CellClick);
             // 
             // flpBotones
             // 
