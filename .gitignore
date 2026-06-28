@@ -1,13 +1,19 @@
-# Visual Studio
+# Archivos de usuario de Visual Studio
 .vs/
-
-# Build
-bin/
-obj/
-
-# User-specific files
 *.user
 *.suo
 
-# Visual Studio cache
-*.cache
+# Carpetas de compilación
+bin/
+obj/
+
+# Archivos temporales
+*.tmp
+*.log
+
+# Paquetes
+packages/
+
+# Archivos de base de datos locales
+*.mdf
+*.ldf
