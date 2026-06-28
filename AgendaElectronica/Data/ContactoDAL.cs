@@ -92,12 +92,12 @@ namespace AgendaElectronica.Data
                 comando.Parameters.AddWithValue("@Nombre", contacto.Nombre);
                 comando.Parameters.AddWithValue("@Apellido", contacto.Apellido);
                 comando.Parameters.AddWithValue("@FechaNacimiento", contacto.FechaNacimiento);
-                comando.Parameters.AddWithValue("@Direccion", contacto.Direccion);
+                comando.Parameters.AddWithValue("@Direccion", ValorONulo(contacto.Direccion));
                 comando.Parameters.AddWithValue("@Genero", contacto.Genero);
                 comando.Parameters.AddWithValue("@EstadoCivil", contacto.EstadoCivil);
-                comando.Parameters.AddWithValue("@Movil", contacto.Movil);
-                comando.Parameters.AddWithValue("@Telefono", contacto.Telefono);
-                comando.Parameters.AddWithValue("@Correo", contacto.Correo);
+                comando.Parameters.AddWithValue("@Movil", ValorONulo(contacto.Movil));
+                comando.Parameters.AddWithValue("@Telefono", ValorONulo(contacto.Telefono));
+                comando.Parameters.AddWithValue("@Correo", ValorONulo(contacto.Correo));
 
                 conexionSql.Open();
                 comando.ExecuteNonQuery();
@@ -127,12 +127,12 @@ namespace AgendaElectronica.Data
                 comando.Parameters.AddWithValue("@Nombre", contacto.Nombre);
                 comando.Parameters.AddWithValue("@Apellido", contacto.Apellido);
                 comando.Parameters.AddWithValue("@FechaNacimiento", contacto.FechaNacimiento);
-                comando.Parameters.AddWithValue("@Direccion", contacto.Direccion);
+                comando.Parameters.AddWithValue("@Direccion", ValorONulo(contacto.Direccion));
                 comando.Parameters.AddWithValue("@Genero", contacto.Genero);
                 comando.Parameters.AddWithValue("@EstadoCivil", contacto.EstadoCivil);
-                comando.Parameters.AddWithValue("@Movil", contacto.Movil);
-                comando.Parameters.AddWithValue("@Telefono", contacto.Telefono);
-                comando.Parameters.AddWithValue("@Correo", contacto.Correo);
+                comando.Parameters.AddWithValue("@Movil", ValorONulo(contacto.Movil));
+                comando.Parameters.AddWithValue("@Telefono", ValorONulo(contacto.Telefono));
+                comando.Parameters.AddWithValue("@Correo", ValorONulo(contacto.Correo));
 
                 conexionSql.Open();
                 comando.ExecuteNonQuery();
@@ -209,6 +209,16 @@ namespace AgendaElectronica.Data
             }
 
             return contactos;
+        }
+
+        private object ValorONulo(string texto)
+        {
+            if (string.IsNullOrWhiteSpace(texto))
+            {
+                return DBNull.Value;
+            }
+
+            return texto;
         }
     }
 }
