@@ -10,6 +10,7 @@ using System.Windows.Forms;
 
 using AgendaElectronica.Data;
 using AgendaElectronica.Models;
+using AgendaElectronica.Helpers;
 
 namespace AgendaElectronica
 {
@@ -83,6 +84,38 @@ namespace AgendaElectronica
             return contacto;
         }
 
+        private bool DatosValidos()
+        {
+            if (Validaciones.EstaVacio(txtNombre.Text))
+            {
+                MessageBox.Show("Debe ingresar el nombre.", "Validación",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                txtNombre.Focus();
+                return false;
+            }
+
+            if (Validaciones.EstaVacio(txtApellido.Text))
+            {
+                MessageBox.Show("Debe ingresar el apellido.", "Validación",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                txtApellido.Focus();
+                return false;
+            }
+
+            if (!Validaciones.CorreoValido(txtCorreo.Text))
+            {
+                MessageBox.Show("El correo electrónico no tiene un formato válido.", "Validación",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                txtCorreo.Focus();
+                return false;
+            }
+
+            return true;
+        }
+
         private void dgvContactos_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
@@ -112,6 +145,12 @@ namespace AgendaElectronica
 
         private void btnGuardar_Click(object sender, EventArgs e)
         {
+
+            if (!DatosValidos())
+            {
+                return;
+            }
+
             Contacto contacto = ObtenerContactoDesdeFormulario();
 
             contactoDAL.Insertar(contacto);
