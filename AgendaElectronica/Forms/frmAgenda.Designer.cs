@@ -59,12 +59,12 @@
             this.lblCorreo = new System.Windows.Forms.Label();
             this.txtCorreo = new System.Windows.Forms.TextBox();
             this.gbListadoContactos = new System.Windows.Forms.GroupBox();
+            this.flpContactos = new System.Windows.Forms.FlowLayoutPanel();
             this.flpBotones = new System.Windows.Forms.FlowLayoutPanel();
             this.btnEliminar = new System.Windows.Forms.Button();
             this.btnModificar = new System.Windows.Forms.Button();
             this.btnGuardar = new System.Windows.Forms.Button();
             this.btnNuevo = new System.Windows.Forms.Button();
-            this.flpContactos = new System.Windows.Forms.FlowLayoutPanel();
             this.tlpPrincipal.SuspendLayout();
             this.pnlEncabezado.SuspendLayout();
             this.gbBusqueda.SuspendLayout();
@@ -444,6 +444,20 @@
             this.gbListadoContactos.TabStop = false;
             this.gbListadoContactos.Text = "Listado de contactos";
             // 
+            // flpContactos
+            // 
+            this.flpContactos.AutoScroll = true;
+            this.flpContactos.BackColor = System.Drawing.Color.White;
+            this.flpContactos.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.flpContactos.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.flpContactos.Location = new System.Drawing.Point(12, 52);
+            this.flpContactos.Name = "flpContactos";
+            this.flpContactos.Padding = new System.Windows.Forms.Padding(12);
+            this.flpContactos.Size = new System.Drawing.Size(688, 356);
+            this.flpContactos.TabIndex = 1;
+            this.flpContactos.WrapContents = false;
+            this.flpContactos.SizeChanged += new System.EventHandler(this.flpContactos_SizeChanged);
+            // 
             // flpBotones
             // 
             this.flpBotones.Controls.Add(this.btnEliminar);
@@ -498,20 +512,6 @@
             this.btnNuevo.Text = "Nuevo";
             this.btnNuevo.UseVisualStyleBackColor = true;
             this.btnNuevo.Click += new System.EventHandler(this.btnNuevo_Click);
-            // 
-            // flpContactos
-            // 
-            this.flpContactos.AutoScroll = true;
-            this.flpContactos.BackColor = System.Drawing.Color.White;
-            this.flpContactos.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.flpContactos.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
-            this.flpContactos.Location = new System.Drawing.Point(12, 52);
-            this.flpContactos.Name = "flpContactos";
-            this.flpContactos.Padding = new System.Windows.Forms.Padding(12);
-            this.flpContactos.Size = new System.Drawing.Size(688, 356);
-            this.flpContactos.TabIndex = 1;
-            this.flpContactos.WrapContents = false;
-            this.flpContactos.SizeChanged += new System.EventHandler(this.flpContactos_SizeChanged);
             // 
             // frmAgenda
             // 
