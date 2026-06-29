@@ -181,7 +181,7 @@
             // tlpContenido
             // 
             this.tlpContenido.ColumnCount = 2;
-            this.tlpContenido.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 340F));
+            this.tlpContenido.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 420F));
             this.tlpContenido.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tlpContenido.Controls.Add(this.gbDatosContacto, 0, 0);
             this.tlpContenido.Controls.Add(this.gbListadoContactos, 1, 0);
@@ -200,7 +200,7 @@
             this.gbDatosContacto.Location = new System.Drawing.Point(3, 3);
             this.gbDatosContacto.Name = "gbDatosContacto";
             this.gbDatosContacto.Padding = new System.Windows.Forms.Padding(12, 5, 12, 12);
-            this.gbDatosContacto.Size = new System.Drawing.Size(334, 420);
+            this.gbDatosContacto.Size = new System.Drawing.Size(414, 420);
             this.gbDatosContacto.TabIndex = 0;
             this.gbDatosContacto.TabStop = false;
             this.gbDatosContacto.Text = "Datos del contacto";
@@ -208,7 +208,7 @@
             // tlpDatosContacto
             // 
             this.tlpDatosContacto.ColumnCount = 2;
-            this.tlpDatosContacto.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 155F));
+            this.tlpDatosContacto.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 150F));
             this.tlpDatosContacto.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tlpDatosContacto.Controls.Add(this.lblNombre, 0, 0);
             this.tlpDatosContacto.Controls.Add(this.txtNombre, 1, 0);
@@ -243,7 +243,7 @@
             this.tlpDatosContacto.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 42F));
             this.tlpDatosContacto.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 42F));
             this.tlpDatosContacto.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tlpDatosContacto.Size = new System.Drawing.Size(310, 366);
+            this.tlpDatosContacto.Size = new System.Drawing.Size(390, 366);
             this.tlpDatosContacto.TabIndex = 0;
             // 
             // lblNombre
@@ -253,7 +253,7 @@
             this.lblNombre.Location = new System.Drawing.Point(20, 14);
             this.lblNombre.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.lblNombre.Name = "lblNombre";
-            this.lblNombre.Size = new System.Drawing.Size(145, 34);
+            this.lblNombre.Size = new System.Drawing.Size(140, 34);
             this.lblNombre.TabIndex = 0;
             this.lblNombre.Text = "Nombre:";
             this.lblNombre.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -261,10 +261,10 @@
             // txtNombre
             // 
             this.txtNombre.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtNombre.Location = new System.Drawing.Point(175, 16);
+            this.txtNombre.Location = new System.Drawing.Point(170, 16);
             this.txtNombre.Margin = new System.Windows.Forms.Padding(5, 6, 10, 6);
             this.txtNombre.Name = "txtNombre";
-            this.txtNombre.Size = new System.Drawing.Size(110, 44);
+            this.txtNombre.Size = new System.Drawing.Size(195, 44);
             this.txtNombre.TabIndex = 1;
             // 
             // lblApellido
@@ -273,7 +273,7 @@
             this.lblApellido.Location = new System.Drawing.Point(20, 56);
             this.lblApellido.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.lblApellido.Name = "lblApellido";
-            this.lblApellido.Size = new System.Drawing.Size(145, 34);
+            this.lblApellido.Size = new System.Drawing.Size(140, 34);
             this.lblApellido.TabIndex = 2;
             this.lblApellido.Text = "Apellido:";
             this.lblApellido.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -281,10 +281,10 @@
             // txtApellido
             // 
             this.txtApellido.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtApellido.Location = new System.Drawing.Point(175, 58);
+            this.txtApellido.Location = new System.Drawing.Point(170, 58);
             this.txtApellido.Margin = new System.Windows.Forms.Padding(5, 6, 10, 6);
             this.txtApellido.Name = "txtApellido";
-            this.txtApellido.Size = new System.Drawing.Size(110, 44);
+            this.txtApellido.Size = new System.Drawing.Size(195, 44);
             this.txtApellido.TabIndex = 3;
             // 
             // lblFechaNacimiento
@@ -293,7 +293,7 @@
             this.lblFechaNacimiento.Location = new System.Drawing.Point(20, 98);
             this.lblFechaNacimiento.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.lblFechaNacimiento.Name = "lblFechaNacimiento";
-            this.lblFechaNacimiento.Size = new System.Drawing.Size(145, 34);
+            this.lblFechaNacimiento.Size = new System.Drawing.Size(140, 34);
             this.lblFechaNacimiento.TabIndex = 4;
             this.lblFechaNacimiento.Text = "Fecha nacimiento:";
             this.lblFechaNacimiento.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -302,10 +302,10 @@
             // 
             this.dtpFechaNacimiento.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dtpFechaNacimiento.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpFechaNacimiento.Location = new System.Drawing.Point(175, 100);
+            this.dtpFechaNacimiento.Location = new System.Drawing.Point(170, 100);
             this.dtpFechaNacimiento.Margin = new System.Windows.Forms.Padding(5, 6, 10, 6);
             this.dtpFechaNacimiento.Name = "dtpFechaNacimiento";
-            this.dtpFechaNacimiento.Size = new System.Drawing.Size(110, 44);
+            this.dtpFechaNacimiento.Size = new System.Drawing.Size(195, 44);
             this.dtpFechaNacimiento.TabIndex = 5;
             // 
             // lblDireccion
@@ -314,7 +314,7 @@
             this.lblDireccion.Location = new System.Drawing.Point(20, 140);
             this.lblDireccion.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.lblDireccion.Name = "lblDireccion";
-            this.lblDireccion.Size = new System.Drawing.Size(145, 34);
+            this.lblDireccion.Size = new System.Drawing.Size(140, 34);
             this.lblDireccion.TabIndex = 6;
             this.lblDireccion.Text = "Dirección:";
             this.lblDireccion.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -322,10 +322,10 @@
             // txtDireccion
             // 
             this.txtDireccion.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtDireccion.Location = new System.Drawing.Point(175, 142);
+            this.txtDireccion.Location = new System.Drawing.Point(170, 142);
             this.txtDireccion.Margin = new System.Windows.Forms.Padding(5, 6, 10, 6);
             this.txtDireccion.Name = "txtDireccion";
-            this.txtDireccion.Size = new System.Drawing.Size(110, 44);
+            this.txtDireccion.Size = new System.Drawing.Size(195, 44);
             this.txtDireccion.TabIndex = 7;
             // 
             // lblGenero
@@ -334,7 +334,7 @@
             this.lblGenero.Location = new System.Drawing.Point(20, 182);
             this.lblGenero.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.lblGenero.Name = "lblGenero";
-            this.lblGenero.Size = new System.Drawing.Size(145, 34);
+            this.lblGenero.Size = new System.Drawing.Size(140, 34);
             this.lblGenero.TabIndex = 8;
             this.lblGenero.Text = "Género:";
             this.lblGenero.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -344,10 +344,10 @@
             this.cmbGenero.Dock = System.Windows.Forms.DockStyle.Fill;
             this.cmbGenero.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbGenero.FormattingEnabled = true;
-            this.cmbGenero.Location = new System.Drawing.Point(175, 184);
+            this.cmbGenero.Location = new System.Drawing.Point(170, 184);
             this.cmbGenero.Margin = new System.Windows.Forms.Padding(5, 6, 10, 6);
             this.cmbGenero.Name = "cmbGenero";
-            this.cmbGenero.Size = new System.Drawing.Size(110, 45);
+            this.cmbGenero.Size = new System.Drawing.Size(195, 45);
             this.cmbGenero.TabIndex = 9;
             // 
             // lblEstadoCivil
@@ -356,7 +356,7 @@
             this.lblEstadoCivil.Location = new System.Drawing.Point(20, 224);
             this.lblEstadoCivil.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.lblEstadoCivil.Name = "lblEstadoCivil";
-            this.lblEstadoCivil.Size = new System.Drawing.Size(145, 34);
+            this.lblEstadoCivil.Size = new System.Drawing.Size(140, 34);
             this.lblEstadoCivil.TabIndex = 10;
             this.lblEstadoCivil.Text = "Estado civil:";
             this.lblEstadoCivil.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -366,10 +366,10 @@
             this.cmbEstadoCivil.Dock = System.Windows.Forms.DockStyle.Fill;
             this.cmbEstadoCivil.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbEstadoCivil.FormattingEnabled = true;
-            this.cmbEstadoCivil.Location = new System.Drawing.Point(175, 226);
+            this.cmbEstadoCivil.Location = new System.Drawing.Point(170, 226);
             this.cmbEstadoCivil.Margin = new System.Windows.Forms.Padding(5, 6, 10, 6);
             this.cmbEstadoCivil.Name = "cmbEstadoCivil";
-            this.cmbEstadoCivil.Size = new System.Drawing.Size(110, 45);
+            this.cmbEstadoCivil.Size = new System.Drawing.Size(195, 45);
             this.cmbEstadoCivil.TabIndex = 11;
             // 
             // lblMovil
@@ -378,7 +378,7 @@
             this.lblMovil.Location = new System.Drawing.Point(20, 266);
             this.lblMovil.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.lblMovil.Name = "lblMovil";
-            this.lblMovil.Size = new System.Drawing.Size(145, 34);
+            this.lblMovil.Size = new System.Drawing.Size(140, 34);
             this.lblMovil.TabIndex = 12;
             this.lblMovil.Text = "Móvil:";
             this.lblMovil.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -386,10 +386,10 @@
             // txtMovil
             // 
             this.txtMovil.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtMovil.Location = new System.Drawing.Point(175, 268);
+            this.txtMovil.Location = new System.Drawing.Point(170, 268);
             this.txtMovil.Margin = new System.Windows.Forms.Padding(5, 6, 10, 6);
             this.txtMovil.Name = "txtMovil";
-            this.txtMovil.Size = new System.Drawing.Size(110, 44);
+            this.txtMovil.Size = new System.Drawing.Size(195, 44);
             this.txtMovil.TabIndex = 13;
             // 
             // lblTelefono
@@ -398,7 +398,7 @@
             this.lblTelefono.Location = new System.Drawing.Point(20, 308);
             this.lblTelefono.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.lblTelefono.Name = "lblTelefono";
-            this.lblTelefono.Size = new System.Drawing.Size(145, 34);
+            this.lblTelefono.Size = new System.Drawing.Size(140, 34);
             this.lblTelefono.TabIndex = 14;
             this.lblTelefono.Text = "Teléfono:";
             this.lblTelefono.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -406,10 +406,10 @@
             // txtTelefono
             // 
             this.txtTelefono.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtTelefono.Location = new System.Drawing.Point(175, 310);
+            this.txtTelefono.Location = new System.Drawing.Point(170, 310);
             this.txtTelefono.Margin = new System.Windows.Forms.Padding(5, 6, 10, 6);
             this.txtTelefono.Name = "txtTelefono";
-            this.txtTelefono.Size = new System.Drawing.Size(110, 44);
+            this.txtTelefono.Size = new System.Drawing.Size(195, 44);
             this.txtTelefono.TabIndex = 15;
             // 
             // lblCorreo
@@ -418,7 +418,7 @@
             this.lblCorreo.Location = new System.Drawing.Point(20, 350);
             this.lblCorreo.Margin = new System.Windows.Forms.Padding(5, 4, 5, 4);
             this.lblCorreo.Name = "lblCorreo";
-            this.lblCorreo.Size = new System.Drawing.Size(145, 34);
+            this.lblCorreo.Size = new System.Drawing.Size(140, 34);
             this.lblCorreo.TabIndex = 16;
             this.lblCorreo.Text = "Correo:";
             this.lblCorreo.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -426,20 +426,20 @@
             // txtCorreo
             // 
             this.txtCorreo.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtCorreo.Location = new System.Drawing.Point(175, 352);
+            this.txtCorreo.Location = new System.Drawing.Point(170, 352);
             this.txtCorreo.Margin = new System.Windows.Forms.Padding(5, 6, 10, 6);
             this.txtCorreo.Name = "txtCorreo";
-            this.txtCorreo.Size = new System.Drawing.Size(110, 44);
+            this.txtCorreo.Size = new System.Drawing.Size(195, 44);
             this.txtCorreo.TabIndex = 17;
             // 
             // gbListadoContactos
             // 
             this.gbListadoContactos.Controls.Add(this.flpContactos);
             this.gbListadoContactos.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gbListadoContactos.Location = new System.Drawing.Point(343, 3);
+            this.gbListadoContactos.Location = new System.Drawing.Point(423, 3);
             this.gbListadoContactos.Name = "gbListadoContactos";
             this.gbListadoContactos.Padding = new System.Windows.Forms.Padding(12, 15, 12, 12);
-            this.gbListadoContactos.Size = new System.Drawing.Size(712, 420);
+            this.gbListadoContactos.Size = new System.Drawing.Size(632, 420);
             this.gbListadoContactos.TabIndex = 1;
             this.gbListadoContactos.TabStop = false;
             this.gbListadoContactos.Text = "Listado de contactos";
@@ -453,7 +453,7 @@
             this.flpContactos.Location = new System.Drawing.Point(12, 52);
             this.flpContactos.Name = "flpContactos";
             this.flpContactos.Padding = new System.Windows.Forms.Padding(12);
-            this.flpContactos.Size = new System.Drawing.Size(688, 356);
+            this.flpContactos.Size = new System.Drawing.Size(608, 356);
             this.flpContactos.TabIndex = 1;
             this.flpContactos.WrapContents = false;
             this.flpContactos.SizeChanged += new System.EventHandler(this.flpContactos_SizeChanged);
