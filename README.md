@@ -80,7 +80,7 @@ Data/Conexion.cs
 
 ### Interfaz
 
-<img src="AgendaElectronica/docs/screenshots/contacto-seleccionado.png" alt="Interfaz de usuario" width="500">
+<img src="AgendaElectronica/docs/screenshots/contacto-seleccionado.png" alt="Interfaz de usuario" width="800">
 
 ## Autor
 
