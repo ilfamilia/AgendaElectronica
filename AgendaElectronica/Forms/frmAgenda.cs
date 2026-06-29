@@ -78,7 +78,7 @@ namespace AgendaElectronica
 
             if (tarjetaSeleccionada != null)
             {
-                tarjetaSeleccionada.BackColor = Color.WhiteSmoke;
+                tarjetaSeleccionada.BackColor = colorBlanco;
                 tarjetaSeleccionada = null;
             }
         }
@@ -155,8 +155,8 @@ namespace AgendaElectronica
             Panel tarjeta = new Panel();
 
             tarjeta.Width = flpContactos.ClientSize.Width - 30;
-            tarjeta.Height = 100;
-            tarjeta.BackColor = Color.White;
+            tarjeta.Height = 105;
+            tarjeta.BackColor = colorBlanco;
             tarjeta.Margin = new Padding(5, 5, 10, 8);
             tarjeta.BorderStyle = BorderStyle.FixedSingle;
             tarjeta.Cursor = Cursors.Hand;
@@ -164,7 +164,8 @@ namespace AgendaElectronica
 
             Label lblNombreCompleto = new Label();
             lblNombreCompleto.Text = contacto.Nombre + " " + contacto.Apellido;
-            lblNombreCompleto.Font = new Font("Segoe UI", 11, FontStyle.Bold);
+            lblNombreCompleto.Font = fuenteTarjetaTitulo;
+            lblNombreCompleto.ForeColor = colorAzulOscuro;
             lblNombreCompleto.Location = new Point(12, 10);
             lblNombreCompleto.AutoSize = true;
             lblNombreCompleto.Tag = contacto;
@@ -172,8 +173,9 @@ namespace AgendaElectronica
 
             Label lblMovil = new Label();
             lblMovil.Text = "Móvil: " +
-    (string.IsNullOrWhiteSpace(contacto.Movil) ? "No registrado" : contacto.Movil);
-            lblMovil.Font = new Font("Segoe UI", 9);
+                (string.IsNullOrWhiteSpace(contacto.Movil) ? "No registrado" : contacto.Movil);
+            lblMovil.Font = fuenteTarjetaDetalle;
+            lblMovil.ForeColor = colorAzulGrisaceo;
             lblMovil.Location = new Point(12, 38);
             lblMovil.AutoSize = true;
             lblMovil.Tag = contacto;
@@ -182,7 +184,8 @@ namespace AgendaElectronica
             Label lblCorreo = new Label();
             lblCorreo.Text = "Correo: " +
     (string.IsNullOrWhiteSpace(contacto.Correo) ? "No registrado" : contacto.Correo);
-            lblCorreo.Font = new Font("Segoe UI", 9);
+            lblCorreo.Font = fuenteTarjetaDetalle;
+            lblCorreo.ForeColor = colorAzulGrisaceo;
             lblCorreo.Location = new Point(12, 62);
             lblCorreo.AutoSize = true;
             lblCorreo.Tag = contacto;
@@ -232,11 +235,11 @@ namespace AgendaElectronica
         {
             if (tarjetaSeleccionada != null)
             {
-                tarjetaSeleccionada.BackColor = Color.White;
+                tarjetaSeleccionada.BackColor = colorBlanco;
             }
 
             tarjetaSeleccionada = tarjeta;
-            tarjetaSeleccionada.BackColor = Color.FromArgb(220, 235, 250);
+            tarjetaSeleccionada.BackColor = colorGrisClaro;
         }
 
         private void MostrarTarjetasContactos(List<Contacto> contactos)
