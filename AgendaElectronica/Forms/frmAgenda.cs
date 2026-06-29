@@ -311,6 +311,46 @@ namespace AgendaElectronica
             AplicarEstiloBotonSecundario(btnEliminar);
         }
 
+        private void AplicarEstilosGenerales()
+        {
+            this.BackColor = colorFondoClaro;
+            this.Font = fuenteCampo;
+
+            tlpPrincipal.BackColor = colorFondoClaro;
+            pnlEncabezado.BackColor = colorFondoClaro;
+            gbBusqueda.BackColor = colorFondoClaro;
+            tlpContenido.BackColor = colorFondoClaro;
+            gbDatosContacto.BackColor = colorFondoClaro;
+            gbListadoContactos.BackColor = colorFondoClaro;
+            flpBotones.BackColor = colorFondoClaro;
+            flpContactos.BackColor = colorFondoClaro;
+        }
+
+        private void AplicarEstiloEncabezado()
+        {
+            lblTitulo.ForeColor = colorAzulOscuro;
+            lblTitulo.Font = fuenteTitulo;
+            lblTitulo.TextAlign = ContentAlignment.MiddleCenter;
+            lblTitulo.Dock = DockStyle.Fill;
+
+            pnlEncabezado.BackColor = colorFondoClaro;
+        }
+
+        private void AplicarEstiloGroupBox()
+        {
+            gbBusqueda.ForeColor = colorAzulOscuro;
+            gbBusqueda.Font = fuenteLabel;
+            gbBusqueda.BackColor = colorFondoClaro;
+
+            gbDatosContacto.ForeColor = colorAzulOscuro;
+            gbDatosContacto.Font = fuenteLabel;
+            gbDatosContacto.BackColor = colorFondoClaro;
+
+            gbListadoContactos.ForeColor = colorAzulOscuro;
+            gbListadoContactos.Font = fuenteLabel;
+            gbListadoContactos.BackColor = colorFondoClaro;
+        }
+
         private void btnNuevo_Click(object sender, EventArgs e)
         {
             LimpiarFormulario();
@@ -414,46 +454,6 @@ namespace AgendaElectronica
                 MessageBox.Show("Error al eliminar el contacto: " + ex.Message,
                     "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-        private void AplicarEstilosGenerales()
-        {
-            this.BackColor = colorFondoClaro;
-            this.Font = fuenteCampo;
-
-            tlpPrincipal.BackColor = colorFondoClaro;
-            pnlEncabezado.BackColor = colorFondoClaro;
-            gbBusqueda.BackColor = colorFondoClaro;
-            tlpContenido.BackColor = colorFondoClaro;
-            gbDatosContacto.BackColor = colorFondoClaro;
-            gbListadoContactos.BackColor = colorFondoClaro;
-            flpBotones.BackColor = colorFondoClaro;
-            flpContactos.BackColor = colorFondoClaro;
-        }
-
-        private void AplicarEstiloEncabezado()
-        {
-            lblTitulo.ForeColor = colorAzulOscuro;
-            lblTitulo.Font = fuenteTitulo;
-            lblTitulo.TextAlign = ContentAlignment.MiddleCenter;
-            lblTitulo.Dock = DockStyle.Fill;
-
-            pnlEncabezado.BackColor = colorFondoClaro;
-        }
-
-        private void AplicarEstiloGroupBox()
-        {
-            gbBusqueda.ForeColor = colorAzulOscuro;
-            gbBusqueda.Font = fuenteLabel;
-            gbBusqueda.BackColor = colorFondoClaro;
-
-            gbDatosContacto.ForeColor = colorAzulOscuro;
-            gbDatosContacto.Font = fuenteLabel;
-            gbDatosContacto.BackColor = colorFondoClaro;
-
-            gbListadoContactos.ForeColor = colorAzulOscuro;
-            gbListadoContactos.Font = fuenteLabel;
-            gbListadoContactos.BackColor = colorFondoClaro;
         }
 
         private void btnBuscar_Click(object sender, EventArgs e)
