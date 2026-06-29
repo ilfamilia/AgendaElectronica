@@ -394,5 +394,13 @@ namespace AgendaElectronica
 
             SeleccionarContacto(contacto);
         }
+
+        private void flpContactos_SizeChanged(object sender, EventArgs e)
+        {
+            foreach (Control control in flpContactos.Controls)
+            {
+                control.Width = flpContactos.ClientSize.Width - 30;
+            }
+        }
     }
 }

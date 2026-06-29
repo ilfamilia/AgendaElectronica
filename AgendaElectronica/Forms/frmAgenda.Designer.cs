@@ -509,6 +509,7 @@
             this.flpContactos.Size = new System.Drawing.Size(706, 402);
             this.flpContactos.TabIndex = 1;
             this.flpContactos.WrapContents = false;
+            this.flpContactos.SizeChanged += new System.EventHandler(this.flpContactos_SizeChanged);
             // 
             // frmAgenda
             // 
