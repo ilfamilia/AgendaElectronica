@@ -233,6 +233,21 @@ namespace AgendaElectronica
         {
             flpContactos.Controls.Clear();
 
+            if (contactos.Count == 0)
+            {
+                Label lblSinResultados = new Label();
+
+                lblSinResultados.Text = "No se encontraron contactos.";
+                lblSinResultados.Font = fuenteLabel;
+                lblSinResultados.ForeColor = colorAzulGrisaceo;
+                lblSinResultados.AutoSize = true;
+                lblSinResultados.Margin = new Padding(10, 10, 10, 10);
+
+                flpContactos.Controls.Add(lblSinResultados);
+
+                return;
+            }
+
             foreach (Contacto contacto in contactos)
             {
                 Panel tarjeta = CrearTarjetaContacto(contacto);
