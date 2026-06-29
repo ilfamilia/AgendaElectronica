@@ -42,6 +42,8 @@ namespace AgendaElectronica
             AplicarEstilosGenerales();
             AplicarEstiloEncabezado();
             AplicarEstiloGroupBox();
+            AplicarEstiloCampos();
+            AplicarEstiloBotones();
 
             cmbGenero.Items.Add("Masculino");
             cmbGenero.Items.Add("Femenino");
@@ -246,6 +248,82 @@ namespace AgendaElectronica
                 Panel tarjeta = CrearTarjetaContacto(contacto);
                 flpContactos.Controls.Add(tarjeta);
             }
+        }
+
+        private void AplicarEstiloCampos()
+        {
+            TextBox[] cajasTexto =
+            {
+                txtNombre,
+                txtApellido,
+                txtDireccion,
+                txtMovil,
+                txtTelefono,
+                txtCorreo,
+                txtBuscar
+            };
+
+            foreach (TextBox cajaTexto in cajasTexto)
+            {
+                cajaTexto.Font = fuenteCampo;
+                cajaTexto.ForeColor = colorAzulOscuro;
+                cajaTexto.BackColor = colorBlanco;
+                cajaTexto.BorderStyle = BorderStyle.FixedSingle;
+                cajaTexto.Margin = new Padding(5, 5, 10, 5);
+            }
+
+            ComboBox[] combos =
+            {
+                cmbGenero,
+                cmbEstadoCivil
+            };
+
+            foreach (ComboBox combo in combos)
+            {
+                combo.Font = fuenteCampo;
+                combo.ForeColor = colorAzulOscuro;
+                combo.BackColor = colorBlanco;
+                combo.DropDownStyle = ComboBoxStyle.DropDownList;
+                combo.Margin = new Padding(5, 5, 10, 5);
+            }
+
+            dtpFechaNacimiento.Font = fuenteCampo;
+            dtpFechaNacimiento.CalendarForeColor = colorAzulOscuro;
+            dtpFechaNacimiento.CalendarMonthBackground = colorBlanco;
+            dtpFechaNacimiento.Margin = new Padding(5, 5, 10, 5);
+        }
+
+        private void AplicarEstiloBotonPrincipal(Button boton)
+        {
+            boton.Font = fuenteBoton;
+            boton.BackColor = colorAzulGrisaceo;
+            boton.ForeColor = colorBlanco;
+            boton.FlatStyle = FlatStyle.Flat;
+            boton.FlatAppearance.BorderSize = 0;
+            boton.Cursor = Cursors.Hand;
+            boton.Height = 38;
+        }
+
+        private void AplicarEstiloBotonSecundario(Button boton)
+        {
+            boton.Font = fuenteBoton;
+            boton.BackColor = colorGrisClaro;
+            boton.ForeColor = colorAzulGrisaceo;
+            boton.FlatStyle = FlatStyle.Flat;
+            boton.FlatAppearance.BorderSize = 0;
+            boton.Cursor = Cursors.Hand;
+            boton.Height = 38;
+        }
+
+        private void AplicarEstiloBotones()
+        {
+            AplicarEstiloBotonPrincipal(btnGuardar);
+
+            AplicarEstiloBotonSecundario(btnBuscar);
+            AplicarEstiloBotonSecundario(btnLimpiar);
+            AplicarEstiloBotonSecundario(btnNuevo);
+            AplicarEstiloBotonSecundario(btnModificar);
+            AplicarEstiloBotonSecundario(btnEliminar);
         }
 
         private void btnNuevo_Click(object sender, EventArgs e)
