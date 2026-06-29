@@ -216,6 +216,7 @@ namespace AgendaElectronica
             txtCorreo.Text = contacto.Correo;
 
             ActualizarEstadoBotones();
+            txtNombre.Focus();
         }
 
         private void ResaltarTarjeta(Panel tarjeta)
@@ -498,6 +499,7 @@ namespace AgendaElectronica
 
                 MostrarTarjetasContactos(contactoDAL.Buscar(textoBusqueda));
                 LimpiarFormulario();
+                txtBuscar.Focus();
             }
             catch (Exception ex)
             {
@@ -511,6 +513,7 @@ namespace AgendaElectronica
             txtBuscar.Clear();
             CargarTarjetasContactos();
             LimpiarFormulario();
+            txtBuscar.Focus();
         }
 
         private void TarjetaContacto_Click(object sender, EventArgs e)
