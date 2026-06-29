@@ -57,6 +57,7 @@ namespace AgendaElectronica
             cmbEstadoCivil.SelectedIndex = 0;
 
             CargarTarjetasContactos();
+            ActualizarEstadoBotones();
         }
 
         private void LimpiarFormulario()
@@ -80,6 +81,8 @@ namespace AgendaElectronica
                 tarjetaSeleccionada.BackColor = colorBlanco;
                 tarjetaSeleccionada = null;
             }
+
+            ActualizarEstadoBotones();
         }
 
         private Contacto ObtenerContactoDesdeFormulario()
@@ -211,6 +214,8 @@ namespace AgendaElectronica
             txtMovil.Text = contacto.Movil;
             txtTelefono.Text = contacto.Telefono;
             txtCorreo.Text = contacto.Correo;
+
+            ActualizarEstadoBotones();
         }
 
         private void ResaltarTarjeta(Panel tarjeta)
@@ -349,6 +354,14 @@ namespace AgendaElectronica
             gbListadoContactos.ForeColor = colorAzulOscuro;
             gbListadoContactos.Font = fuenteLabel;
             gbListadoContactos.BackColor = colorFondoClaro;
+        }
+
+        private void ActualizarEstadoBotones()
+        {
+            bool hayContactoSeleccionado = idContactoSeleccionado != 0;
+
+            btnModificar.Enabled = hayContactoSeleccionado;
+            btnEliminar.Enabled = hayContactoSeleccionado;
         }
 
         private void btnNuevo_Click(object sender, EventArgs e)
