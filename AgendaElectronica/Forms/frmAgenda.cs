@@ -56,7 +56,6 @@ namespace AgendaElectronica
             cmbGenero.SelectedIndex = 0;
             cmbEstadoCivil.SelectedIndex = 0;
 
-            //CargarContactos();
             CargarTarjetasContactos();
         }
 
@@ -131,23 +130,6 @@ namespace AgendaElectronica
             }
 
             return true;
-        }
-
-        private void CrearTarjetaDePrueba()
-        {
-            flpContactos.Controls.Clear();
-
-            Contacto contacto = new Contacto();
-
-            contacto.IdContacto = 1;
-            contacto.Nombre = "Juan";
-            contacto.Apellido = "Pérez";
-            contacto.Movil = "809-555-0101";
-            contacto.Correo = "juan.perez@correo.com";
-
-            Panel tarjeta = CrearTarjetaContacto(contacto);
-
-            flpContactos.Controls.Add(tarjeta);
         }
 
         private Panel CrearTarjetaContacto(Contacto contacto)
