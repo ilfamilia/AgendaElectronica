@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Solution Items/">
     <File Path=".gitignore" />
+    <File Path="README.md" />
   </Folder>
   <Project Path="AgendaElectronica/AgendaElectronica.csproj" Id="9efbe42b-1d2c-4666-b8fb-02d6a28bc106" />
 </Solution>
