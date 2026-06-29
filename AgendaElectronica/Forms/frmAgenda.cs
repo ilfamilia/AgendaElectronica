@@ -20,10 +20,28 @@ namespace AgendaElectronica
         private ContactoDAL contactoDAL = new ContactoDAL();
         private int idContactoSeleccionado = 0;
         private Panel tarjetaSeleccionada = null;
-     
+
+        private readonly Color colorAzulOscuro = Color.FromArgb(15, 23, 42);
+        private readonly Color colorAzulGrisaceo = Color.FromArgb(51, 65, 85);
+        private readonly Color colorAzulGrisClaro = Color.FromArgb(148, 163, 184);
+        private readonly Color colorGrisClaro = Color.FromArgb(226, 232, 240);
+        private readonly Color colorFondoClaro = Color.FromArgb(248, 250, 252);
+        private readonly Color colorBlanco = Color.White;
+
+        private readonly Font fuenteTitulo = new Font("Segoe UI", 22, FontStyle.Bold);
+        private readonly Font fuenteLabel = new Font("Segoe UI", 10, FontStyle.Regular);
+        private readonly Font fuenteCampo = new Font("Segoe UI", 10, FontStyle.Regular);
+        private readonly Font fuenteBoton = new Font("Segoe UI", 10, FontStyle.Bold);
+        private readonly Font fuenteTarjetaTitulo = new Font("Segoe UI", 11, FontStyle.Bold);
+        private readonly Font fuenteTarjetaDetalle = new Font("Segoe UI", 9, FontStyle.Regular);
+
         public frmAgenda()
         {
             InitializeComponent();
+
+            AplicarEstilosGenerales();
+            AplicarEstiloEncabezado();
+            AplicarEstiloGroupBox();
 
             cmbGenero.Items.Add("Masculino");
             cmbGenero.Items.Add("Femenino");
@@ -333,6 +351,46 @@ namespace AgendaElectronica
                 MessageBox.Show("Error al eliminar el contacto: " + ex.Message,
                     "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void AplicarEstilosGenerales()
+        {
+            this.BackColor = colorFondoClaro;
+            this.Font = fuenteCampo;
+
+            tlpPrincipal.BackColor = colorFondoClaro;
+            pnlEncabezado.BackColor = colorFondoClaro;
+            gbBusqueda.BackColor = colorFondoClaro;
+            tlpContenido.BackColor = colorFondoClaro;
+            gbDatosContacto.BackColor = colorFondoClaro;
+            gbListadoContactos.BackColor = colorFondoClaro;
+            flpBotones.BackColor = colorFondoClaro;
+            flpContactos.BackColor = colorFondoClaro;
+        }
+
+        private void AplicarEstiloEncabezado()
+        {
+            lblTitulo.ForeColor = colorAzulOscuro;
+            lblTitulo.Font = fuenteTitulo;
+            lblTitulo.TextAlign = ContentAlignment.MiddleCenter;
+            lblTitulo.Dock = DockStyle.Fill;
+
+            pnlEncabezado.BackColor = colorFondoClaro;
+        }
+
+        private void AplicarEstiloGroupBox()
+        {
+            gbBusqueda.ForeColor = colorAzulOscuro;
+            gbBusqueda.Font = fuenteLabel;
+            gbBusqueda.BackColor = colorFondoClaro;
+
+            gbDatosContacto.ForeColor = colorAzulOscuro;
+            gbDatosContacto.Font = fuenteLabel;
+            gbDatosContacto.BackColor = colorFondoClaro;
+
+            gbListadoContactos.ForeColor = colorAzulOscuro;
+            gbListadoContactos.Font = fuenteLabel;
+            gbListadoContactos.BackColor = colorFondoClaro;
         }
 
         private void btnBuscar_Click(object sender, EventArgs e)
