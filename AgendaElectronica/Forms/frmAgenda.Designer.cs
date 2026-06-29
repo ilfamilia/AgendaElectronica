@@ -452,7 +452,7 @@
             this.flpContactos.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.flpContactos.Location = new System.Drawing.Point(12, 52);
             this.flpContactos.Name = "flpContactos";
-            this.flpContactos.Padding = new System.Windows.Forms.Padding(12);
+            this.flpContactos.Padding = new System.Windows.Forms.Padding(6, 12, 12, 12);
             this.flpContactos.Size = new System.Drawing.Size(608, 356);
             this.flpContactos.TabIndex = 1;
             this.flpContactos.WrapContents = false;
